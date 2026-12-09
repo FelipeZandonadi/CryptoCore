@@ -7,4 +7,8 @@ In progress...
 :) 
 XD
 
-![schema](graphic-schema-image.png)
+![schema](docs/assets/graphic-schema-image.png)
+
+[Editable Excalidraw diagram](docs/assets/graphic-schema.excalidraw)
+
+[Data governance and Reddit posts schema](docs/data-governance.md)
