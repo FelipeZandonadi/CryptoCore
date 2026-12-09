@@ -10,4 +10,6 @@ RUN uv sync --no-dev --frozen
 
 COPY . .
 
-CMD ["uv", "run", "main.py"]
+# Default apenas para conveniência local. O orquestrador sobrescreve o
+# comando para escolher a camada (ex.: containerOverrides no ECS RunTask).
+CMD ["uv", "run", "main.py", "raw"]

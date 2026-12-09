@@ -2,7 +2,7 @@ import json
 import pytest
 from moto import mock_aws
 
-from data_ingestion.load.aws_s3 import AWSClientS3, AWSServiceS3
+from raw.load.aws_s3 import AWSClientS3, AWSServiceS3
 
 
 # =========================

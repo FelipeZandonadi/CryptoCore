@@ -3,7 +3,7 @@ from typing import Callable
 
 import boto3
 
-from data_ingestion.utils.logger import get_logger
+from raw.utils.logger import get_logger
 
 
 logger = get_logger(__name__)

@@ -1,5 +1,5 @@
 import pytest
-from data_ingestion.extract.reddit import RedditAuth, RedditExtractor
+from raw.extract.reddit import RedditAuth, RedditExtractor
 from requests.auth import HTTPBasicAuth
 
 
@@ -23,7 +23,7 @@ def auth_service():
 def mock_requests_post(mocker):
     mock_response = mocker.Mock()
     mock_post = mocker.patch(
-        'data_ingestion.extract.reddit.requests.post', return_value=mock_response
+        'raw.extract.reddit.requests.post', return_value=mock_response
     )
 
     return mock_post, mock_response
@@ -103,7 +103,7 @@ def test_reddit_auth_no_token(auth_service, mock_requests_post):
 def mock_requests_get(mocker):
     mock_response = mocker.Mock()
     mock_get = mocker.patch(
-        'data_ingestion.extract.reddit.requests.get', return_value=mock_response
+        'raw.extract.reddit.requests.get', return_value=mock_response
     )
 
     return mock_get, mock_response
