@@ -1,5 +1,5 @@
 import pytest
-from data_ingestion.load.s3_key import RedditS3Key
+from raw.load.s3_key import RedditS3Key
 
 
 VALID_KEY = (
@@ -58,7 +58,7 @@ def test_build_sets_current_date():
     from datetime import datetime
 
     fixed_dt = datetime(2026, 5, 3, 12, 0, 0)
-    with patch('data_ingestion.load.s3_key.datetime') as mock_dt:
+    with patch('raw.load.s3_key.datetime') as mock_dt:
         mock_dt.now.return_value = fixed_dt
         key_obj = RedditS3Key.build('Bitcoin', 't3_h', 't3_t')
 

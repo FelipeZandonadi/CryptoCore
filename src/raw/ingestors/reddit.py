@@ -1,10 +1,10 @@
-from data_ingestion.load.s3_key import RedditS3Key
-from data_ingestion.load.aws_s3 import AWSServiceS3
-from data_ingestion.extract.base import BaseExtractor
-from data_ingestion.extract.reddit import RedditAuth, RedditExtractor
-from data_ingestion.config.env_settings import RedditConfig
-from data_ingestion.ingestors.base import BaseIngestor
-from data_ingestion.utils.logger import get_logger
+from raw.load.s3_key import RedditS3Key
+from raw.load.aws_s3 import AWSServiceS3
+from raw.extract.base import BaseExtractor
+from raw.extract.reddit import RedditAuth, RedditExtractor
+from raw.config.env_settings import RedditConfig
+from raw.ingestors.base import BaseIngestor, IngestionError
+from raw.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -93,11 +93,17 @@ class RedditIngestor(BaseIngestor):
         logger.info(f'Successfully ingested {subreddit} -> {s3_key}')
 
     def run(self) -> None:
+        failures: list[str] = []
+
         for subreddit in self.subreddits:
             try:
                 self.ingest_subreddit(subreddit)
             except Exception as e:
                 logger.error(f'Error during ingestion of {subreddit}: {e}')
+                failures.append(subreddit)
+
+        if failures:
+            raise IngestionError(f'Failed to ingest: {", ".join(failures)}')
 
 
 def build_reddit_ingestor(storage: AWSServiceS3) -> RedditIngestor:

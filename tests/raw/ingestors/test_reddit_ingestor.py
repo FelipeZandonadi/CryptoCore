@@ -1,7 +1,8 @@
 import pytest
 from unittest.mock import MagicMock, patch
-from data_ingestion.ingestors.reddit import RedditIngestor
-from data_ingestion.load.s3_key import RedditS3Key
+from raw.ingestors.base import IngestionError
+from raw.ingestors.reddit import RedditIngestor
+from raw.load.s3_key import RedditS3Key
 
 
 def _hive_key(subreddit='Bitcoin', head='t3_abc123', tail='t3_xyz789'):
@@ -143,3 +144,26 @@ def test_run_orchestration(ingestor):
         assert mock_ingest.call_count == 2
         mock_ingest.assert_any_call('Bitcoin')
         mock_ingest.assert_any_call('Ethereum')
+
+
+def test_run_isolates_failures_but_raises_at_the_end(ingestor):
+    """A failing subreddit must not stop the others, but must fail the run.
+
+    The orchestrator decides whether to retry the layer based on the exit
+    code, so a partially failed run cannot report success.
+    """
+    with patch.object(ingestor, 'ingest_subreddit') as mock_ingest:
+        mock_ingest.side_effect = [Exception('boom'), None]
+
+        with pytest.raises(IngestionError, match='Bitcoin'):
+            ingestor.run()
+
+        # Ethereum ainda foi processado apesar da falha do Bitcoin
+        assert mock_ingest.call_count == 2
+        mock_ingest.assert_any_call('Ethereum')
+
+
+def test_run_does_not_raise_when_all_succeed(ingestor):
+    """No exception when every subreddit is ingested successfully."""
+    with patch.object(ingestor, 'ingest_subreddit'):
+        ingestor.run()
