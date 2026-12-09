@@ -7,4 +7,6 @@ In progress...
 :) 
 XD
 
-![schema](graphic-schema-image.png)
+![schema](assests/graphic-schema-image.png)
+
+[Editable Excalidraw diagram](assests/graphic-schema.excalidraw)
